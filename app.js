@@ -2,8 +2,61 @@ let cardsPlant=document.getElementById("cards-plant")
 
 let referenceCard=document.getElementById("reference-card")
 let quantitGlobal=document.getElementById("quantit-global")
-let valeurI0nventaire=document.getElementById("valeur-inventaire")
+let valeurInventaire=document.getElementById("valeur-inventaire")
 let stockCritique= document.getElementById("stock-critique")
+
+let selectCatigory=document.getElementById("select-catigory")
+let triCards=document.getElementById('Tri-cards')
+// console.log(TtriCards)
+
+//Tri l'affichage des cards:
+function TriData(plants){
+    triCards.addEventListener("change",()=>{
+   
+    
+    if(triCards.value=="A-Z") {
+        
+       plants.sort((plant1, plant2)=>plant1.name.localeCompare(plant2.name) )   
+    }
+    if(triCards.value=="Z-A"){
+         plants.sort((plant1, plant2)=>plant2.name.localeCompare(plant1.name) )
+    }
+    if(triCards.value=="prixCroissant"){
+        plants.sort((plant1,plant2)=>plant1.price-plant2.price)
+
+    }
+    if(triCards.value=="prixDécroissant"){
+        plants.sort((plant1,plant2)=>plant2.price-plant1.price)
+
+    }
+    if(triCards.value=="quantiteCroissant"){
+        plants.sort((plant1,plant2)=>plant1.quantity-plant2.quantity)
+
+    }
+    if(triCards.value=="quantiteDecroissant"){
+        plants.sort((plant1,plant2)=>plant2.quantity-plant1.quantity)
+
+    }
+     afficherData(plants)
+
+    
+})
+
+}
+
+
+
+
+//filter data par categorie:
+function filterDataParCategorie(plants){
+    selectCatigory.addEventListener("change",()=>{
+        let plantsFound= plants.filter(plant=>plant.category.includes(selectCatigory.value))
+afficherData(plantsFound)
+
+})
+   
+}
+// console.log( selectCatigory.value)
 
 // console.log(cardsPlant)
 
@@ -19,6 +72,8 @@ async function getData(){
     // console.log(plants)
          afficherData(plants)
          statistique(plants)
+         filterDataParCategorie(plants)
+         TriData(plants)
 
     }catch(error){
         console.log(error.message)
@@ -87,7 +142,7 @@ function alertStockCritique(article){
 
         let span=document.createElement("span")
         span.textContent="stock critique"
-        span.className="border px-2 bg-[#EF7775] rounded font-bold absolute self-end animate-bounce opacity-80"
+        span.className="border px-2 bg-[#EF7775] rounded font-bold absolute self-end animate-bounce"
         article.classList.remove("border-[#E5EBE7]")
         // article.classList.add("border")
         article.classList.add("border-[#EF7775]")
@@ -108,32 +163,34 @@ function createStaticValue(articlId,text="",nbr){
     p2.textContent=text
     div.append(p1,p2)
     articlId.append(div)
+    if(articlId==valeurInventaire) p1.append(" DH")
 
 
 }
 
 //staics:
-function statistique(data){
-    createStaticValue(referenceCard,"Références total",referenceTotal(data))
-    createStaticValue(quantitGlobal,"Quantité en stock",quantityGlobal(data))
-
-
-    // console.log()
-  console.log(quantityGlobal(data))  
-    // valeurInventaire();
-    // StockCritique()
+function statistique(plants){
+    createStaticValue(referenceCard,"Références total",plants.length)
+    createStaticValue(quantitGlobal,"Quantité en stock",quantityGlobal(plants))
+    createStaticValue(stockCritique,"Stock critique",stockCritiqueNbr(plants))
+    createStaticValue(valeurInventaire,"Valeur de l'inventaire",valeurInventaireNbr(plants))
 }
+function valeurInventaireNbr(plants){
 
-function referenceTotal(plants){
-    return plants.length;
+    let nbrValueInventaire=0;
+    plants.forEach(plant=>{
+        nbrValueInventaire+=plant.quantity*plant.price
+    })
+    return nbrValueInventaire
+}
+function stockCritiqueNbr(plants){
+   
+    let nembreStockCritique=0;
+    plants.forEach(plant=>{
+        if(plant.quantity<=5) nembreStockCritique++
+    })
+    return nembreStockCritique
 }
 function quantityGlobal(plants){
-    let somme=0
-    plants.forEach(plant=>{
-        somme+=plant.quantity;
-
-    }
-
-    )
-    return somme
+     return plants.reduce((acc,plant)=>acc+plant.quantity,0)   
 }

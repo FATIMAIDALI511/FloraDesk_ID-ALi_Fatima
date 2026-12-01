@@ -260,10 +260,10 @@
                                 <path
                                     d="M14 10c-.4-.65-1.2-1-2.05-1-1.25 0-2.2.65-2.2 1.6 0 2.4 4.5 1 4.5 3.4 0 .95-.95 1.75-2.3 1.75-.95 0-1.75-.4-2.15-1.05M12 7.25v1.5m0 7v1" />
                             </svg>
-                            <div class="flex  flex-col grow">
+                            <!-- <div class="flex  flex-col grow">
                                 <p class="text-3xl font-bold ">1875 DH</p>
                                 <p class="text-sm  self-center text-[#183830] font-bold ">Valeur de l'inventaire</p>
-                            </div>
+                            </div> -->
 
                         </articl>
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded" id="stock-critique">
@@ -275,11 +275,11 @@
                                 <path d="M12 9.5v4" />
                                 <circle cx="12" cy="16.75" r="1.25" fill="#E5484D" stroke="none" />
                             </svg>
-                            <div class="flex  flex-col grow">
+                            <!-- <div class="flex  flex-col grow">
                                 <p class="text-3xl font-bold">24</p>
                                 <p class="text-sm  self-center text-[#183830] font-bold">Stock critique</p>
 
-                            </div>
+                            </div> -->
 
                         </articl>
                     </div>
@@ -374,25 +374,26 @@
                 <input type="text" placeholder="search"
                     class="border-2 border-[#676867] px-2 rounded w-full bg-[#F0F8F8]">
                 <div>
-                    <select name="" id="" class="px-2 border rounded border-[#676867]">
+                    <select name="" id="select-catigory" class="px-2 border rounded border-[#676867]" >
                         <option value="">toutes les categorie</option>
-                        <option value="">Plante d'intérieur</option>
-                        <option value="">Aromatique</option>
-                        <option value="">Arbre fruitier</option>
-                        <option value="">Succulente</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
                     </select>
                 </div>
                 <div>
-                    <select name="" id="" class="px-2 border rounded border-[#676867]">
+                    <select name="" id="Tri-cards" class="px-2 border rounded border-[#676867]">
+                        <option value="">Tri</option>
 
-                        <option value="">Par Nom: A-Z</option>
-                        <option value="">Par Nom: Z-A</option>
+                        <option value="A-Z">Par Nom: A-Z</option>
+                        <option value="Z-A">Par Nom: Z-A</option>
 
-                        <option value="">Par prix: Croissant</option>
-                        <option value="">Par prix: Décroissant</option>
+                        <option value="prixCroissant">Par prix: Croissant</option>
+                        <option value="prixDécroissant">Par prix: Décroissant</option>
 
-                        <option value="">Par quantité: Croissant</option>
-                        <option value="">Par quantité: Décroissant</option>
+                        <option value="quantiteCroissant">Par quantité: Croissant</option>
+                        <option value="quantiteDecroissant">Par quantité: Décroissant</option>
 
 
                     </select>
