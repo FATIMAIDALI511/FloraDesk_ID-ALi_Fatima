@@ -196,7 +196,7 @@
 
         <section class="main-header ">
             <div>
-                <div class=" flex  px-2 ">
+                <div class=" flex px-2 ">
                     <div class="grow">
                         <H1 class="text-3xl font-bold text-[#183830]"> Bonjour !</H1>
 
@@ -211,7 +211,7 @@
                     </button>
                 </div>
             </div>
-            <div class="flex">
+            <div class="flex flex-col md:flex-row">
                 <div class="w-3/5">
                     <!-- <div class=" flex  px-2">
                     <div class="grow">
@@ -222,21 +222,21 @@
                     <button class="p-2 rounded-xl h-min self-center bg-[#38834F]">Ajouter une plante</button>
                 </div> -->
 
-                    <div class="static grid grid-cols-1 grid-cols-2 gap-2 p-2">
-                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded">
+                    <div class="static-cards grid grid-cols-1 md:grid-cols-2 gap-2 p-2" id="static">
+                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded" id="reference-card">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="size-16 border rounded-full border-[#2F9E6B] p-2" viewBox="0 0 24 24" fill="none"
                                 stroke="#2F9E6B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M6 18c0-8 5-14 14-14 0 9-6 14-14 14" />
                                 <path d="M3.5 20.5 14 10" />
                             </svg>
-                            <div class="flex  flex-col grow">
+                            <!-- <div class="flex  flex-col grow">
                                 <p class="text-3xl font-bold">24</p>
                                 <p class="text-sm  self-center text-[#183830] font-bold">Références total</p>
-                            </div>
+                            </div> -->
 
                         </articl>
-                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded">
+                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded" id="quantit-global">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="size-16 border rounded-full border-[#2F9E6B] p-2" viewBox="0 0 24 24"
                                 fill="#2F9E6B">
@@ -245,14 +245,14 @@
                                 <path
                                     d="M7.92 4.13h2.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.17.1.29.26.36.43.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v2.3H7.03A1.03 1.03 0 0 1 6 7.47V4.82c.07-.15.18-.28.33-.37.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m7 2h1.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.14.08.25.21.32.34v1.197a.513.513 0 0 1-.513.513H12.63v-.31c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.07-.17.19-.32.35-.42.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m2.62 7.75c.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v1.61a.69.69 0 0 1-.69.69H6.823a.693.693 0 0 1-.693-.693V15.19c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.06-.14.15-.27.28-.37h10.5c.13.1.23.24.29.38z" />
                             </svg>
-                            <div class="flex  flex-col grow">
+                            <!-- <div class="flex  flex-col grow">
                                 <p class="text-3xl font-bold">1 250</p>
                                 <p class="text-sm  self-center text-[#183830] font-bold">Quantité en stock</p>
 
-                            </div>
+                            </div> -->
 
                         </articl>
-                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded">
+                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded" id="valeur-inventaire">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="size-16 border rounded-full border-[#2F9E6B] p-2" viewBox="0 0 24 24" fill="none"
                                 stroke="#2F9E6B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
@@ -266,7 +266,7 @@
                             </div>
 
                         </articl>
-                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded">
+                        <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded" id="stock-critique">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="size-16 border rounded-full border-[#E5484D] p-2" viewBox="0 0 24 24" fill="none"
                                 stroke="#E5484D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
@@ -285,7 +285,7 @@
                     </div>
                 </div>
 
-                <div class="meteo w-2/5 border rounded flex  flex-col bg-[#183830]">
+                <div class="meteo md:w-2/5 w-full border rounded flex  flex-col bg-[#183830]">
                     <div class="w-full p-2 ">
                         <input type="text" placeholder="search"
                             class="border border-[#E5EBE7] px-2 rounded w-full bg-[#F0F8F8]">
@@ -400,7 +400,7 @@
                 </div>
 
             </div>
-            <div class="grid grid-cols-3 mt-6 rounded gap-4">
+            <div class="cards-plant grid grid-cols-3 mt-6 rounded gap-4" id="cards-plant">
                 <!-- <article class="border-2 rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
                     <img src="OIP.vnI_SoTxXGT2bfuJmshuWAHaE8.png" alt="" class="rounded">
                     <h3 class="text-lg font-bold">Laurier Rose</h3>
@@ -454,7 +454,7 @@
                     </div>
                 </article> -->
                 <!-- mon article -->
-                <article class="border-2 h-min rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
+                <!-- <article class="card border-2 h-min rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
                     <div class="h-1/2">
                         <img src="OIP.vnI_SoTxXGT2bfuJmshuWAHaE8.png" alt="" class="rounded h-full w-full">
 
@@ -494,7 +494,7 @@
                     </div>
                     
                    
-                </article>
+                </article> -->
                 <!-- <article class="border-2 rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
                     <img src="OIP.vnI_SoTxXGT2bfuJmshuWAHaE8.png" alt="" class="rounded">
                     <h3 class="text-lg font-bold">Laurier Rose</h3>
@@ -530,6 +530,7 @@
 
     </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
+    <script src="app.js"></script>
 
 </body>
 
