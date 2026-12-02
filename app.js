@@ -31,10 +31,7 @@ async function getData(){
          filterDataParCategorie(plants)
          searchPlantsByName(plants)
          TriData(plants)
-    
-         
-         
-
+        
     }catch(error){
         console.log(error.message)
     }
@@ -85,8 +82,9 @@ function afficherData(){
 
 
                     <div class="flex justify-between">
-                        <button class=" px-6 py-2 border rounded">Modifier</button>
-                        <button class=" px-3 py-2 border rounded">supprimer</button>
+                    
+                        <button data-id=${plant.id} data-modal-toggle="crud-modal" data-modal-target="crud-modal" class=" px-6 py-2 border rounded modifier">Modifier</button>
+                        <button data-id=${plant.id} class=" px-3 py-2 border rounded supprimer">supprimer</button>
 
                     </div>
 
@@ -100,6 +98,9 @@ if(plant.quantity<=5){
     alertStockCritique(article)
 }        
     });
+     supprimerPlants();
+     
+        modifierPlants()
 }
 
 //ajouter Plant:""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -273,9 +274,36 @@ function emptyState(){
                 </article>`
 }
 
+//
+function supprimerPlants(){
+    let supprimerBtns=document.querySelectorAll(".supprimer")
+    supprimerBtns.forEach((btn)=>{
+        btn.addEventListener("click",()=>{
+            let plant =btn.closest("article");
+            let index=plants.findIndex(plant=>plant.id==btn.dataset.id)
+            if(confirm("tu est sure vous voudrais supprimer cette plant?")){
+                plant.remove()
+            plants.splice(index,1)
+            statistique(plants)
 
+            }
+            
+            // afficherData(plants)
+        })
+    })
+}
+function modifierPlants(){
+    let modifierBtns=document.querySelectorAll(".modifier")
+   modifierBtns.forEach(btn=>{
+    btn.addEventListener("click",(event)=>{
+        let id=event.currentTarget.dataset.id
+        let plant= document.getElementById(id)
+        console.log(plant)
+        createPlantForm.name.value=plant.name
 
-
+    })
+   })
+}
 
 
 
