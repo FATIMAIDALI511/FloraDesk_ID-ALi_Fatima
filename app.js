@@ -2,6 +2,7 @@
 let plants=[]
 //selection:
 
+
 let cardsPlant=document.getElementById("cards-plant")
 
 let referenceCard=document.getElementById("reference-card")
@@ -17,16 +18,27 @@ let searchPlants=document.getElementById('search-plants')
 
 let createPlantForm= document.forms['create-plant-form']
 
+let ajouterPlantBtn=document.getElementById("ajouter-plant")
+let formContainer=document.getElementById("form-container")
+ajouterPlantBtn.addEventListener("click",()=>{
+    formContainer.classList.remove("hidden")
+
+})
+
+console.log(ajouterPlantBtn)
+
 //fetch data:
 async function getData(){
     try{
+        
         let response= await fetch('plants.json')
         if(!response.ok) throw new Error(`ERROR: ${response.status}`)
         let data= await response.json()
     
         plants=data.plants
+        // console.log(plants)
         
-        afficherData()
+        afficherData(plants)
         statistique(plants)
          filterDataParCategorie(plants)
          searchPlantsByName(plants)
@@ -43,8 +55,8 @@ getData()
 //CRUD:================================================================================================================================
 
 //affichage:""""""""""""""""""""""""""""""""""""""""""""""""""
-function afficherData(){
-    
+function afficherData(plants){
+    // console.log("hi")
     cardsPlant.textContent=""
 
     plants.forEach(plant => {
@@ -100,7 +112,7 @@ if(plant.quantity<=5){
     });
      supprimerPlants();
      
-        modifierPlants()
+        modifierPlants();
 }
 
 //ajouter Plant:""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -147,23 +159,52 @@ function quantityGlobal(plants){
 //applique une add event lisenner sur la form d'ajouter:
 createPlantForm.addEventListener("submit",(event)=>{
     event.preventDefault();
+    console.log(createPlantForm.id.value);
+    
+    if(createPlantForm.id.value ){
+        if(confirm("are you sure?")){
+            let plant= plants.find(plant=>plant.id==createPlantForm.id.value)
+         console.log(createPlantForm.id.value);
+            plant.name= createPlantForm.name.value;
+        plant.scientificName=createPlantForm.scientificName.value;
+        plant.category=createPlantForm.category.value;
+       plant.exposition= createPlantForm.exposition.value;
+        plant.watering=createPlantForm.watering.value;
+        plant.price=Number(createPlantForm.price.value);
+        plant.quantity=Number(createPlantForm.quantity.value);
+        afficherData(plants)
+        statistique(plants)
+        }
+         
+         
+       
+        // console.log(plant)
+        // createPlantForm.id.value=event.currentTarget.dataset.id
+       
+          formContainer.classList.add("hidden")
+          createPlantForm.reset()
+        return
+    }
+
     let id=Date.now()
     let name=createPlantForm.name.value;
     let scientificName=createPlantForm.scientificName.value
     let category=createPlantForm.category.value;
     let exposition=createPlantForm.exposition.value;
     let watering=createPlantForm.watering.value;
-    let quantity=Number(createPlantForm.quantity.value);
-    let price=Number(createPlantForm.price.value);
+    let quantity=createPlantForm.quantity.value;
+    let price=createPlantForm.price.value;
+    // if(plants.find(plant=>plant.id==id))
     ajouterPlant(id,name, scientificName, category, exposition, watering, quantity, price)
     createPlantForm.reset()
+    formContainer.classList.add("hidden")
 
 })
 
 //Tri l'affichage des cards:
 function TriData(plants){
      triCards.addEventListener("change",()=>{
-        if(triCards.value=="normal") plants=JSON.parse(localStorage.getItem("plants"))
+        // if(triCards.value=="normal") plants=JSON.parse(localStorage.getItem("plants"))
                
     if(triCards.value=="A-Z") {
         
@@ -197,6 +238,7 @@ function TriData(plants){
 
 //search plants by name:
 function searchPlantsByName(plants){
+    console.log(searchPlants.value)
     searchPlants.addEventListener("keyup",()=>{
        let plantsFound =plants.filter(plant=>plant.name.toLowerCase().includes(searchPlants.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(searchPlants.value.toLowerCase()))
        if(plantsFound.length!=0){
@@ -213,6 +255,7 @@ function searchPlantsByName(plants){
 
 //filter data par categorie:
 function filterDataParCategorie(plants){
+    // console.log("hi")
     selectCatigory.addEventListener("change",()=>{
         let plantsFound= plants.filter(plant=>plant.category.includes(selectCatigory.value))
         console.log(plantsFound)
@@ -279,31 +322,42 @@ function supprimerPlants(){
     let supprimerBtns=document.querySelectorAll(".supprimer")
     supprimerBtns.forEach((btn)=>{
         btn.addEventListener("click",()=>{
-            let plant =btn.closest("article");
             let index=plants.findIndex(plant=>plant.id==btn.dataset.id)
             if(confirm("tu est sure vous voudrais supprimer cette plant?")){
-                plant.remove()
+    
             plants.splice(index,1)
             statistique(plants)
-
+            afficherData(plants)
             }
             
-            // afficherData(plants)
+            
         })
     })
 }
 function modifierPlants(){
+    // console.log(createPlantForm.id.value)
     let modifierBtns=document.querySelectorAll(".modifier")
    modifierBtns.forEach(btn=>{
     btn.addEventListener("click",(event)=>{
-        let id=event.currentTarget.dataset.id
-        let plant= document.getElementById(id)
-        console.log(plant)
-        createPlantForm.name.value=plant.name
+        formContainer.classList.remove("hidden")
 
+        let id=event.currentTarget.dataset.id
+        // console.log(id)
+        let plant= plants.find(plant=>plant.id==id)
+       
+        // console.log(plant)
+        createPlantForm.id.value=event.currentTarget.dataset.id
+        createPlantForm.name.value=plant.name;
+        createPlantForm.scientificName.value=plant.scientificName;
+        createPlantForm.category.value=plant.category;
+        createPlantForm.exposition.value=plant.exposition;
+        createPlantForm.watering.value=plant.watering;
+        createPlantForm.price.value=Number(plant.price);
+        createPlantForm.quantity.value=Number(plant.quantity); 
     })
    })
 }
+
 
 
 
