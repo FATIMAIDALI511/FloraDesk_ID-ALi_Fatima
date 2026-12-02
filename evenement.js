@@ -29,9 +29,10 @@ createPlantForm.addEventListener("submit",(event)=>{
     let category=createPlantForm.category.value;
     let exposition=createPlantForm.exposition.value;
     let watering=createPlantForm.watering.value;
-    let quantity=createPlantForm.quantity.value;
-    let price=createPlantForm.price.value;
-    ajouterPlant(id,name, scientificName, category, exposition, watering, quantity, price)
+    let quantity=Number(createPlantForm.quantity.value);
+    let price=Number(createPlantForm.price.value);
+    let image=createPlantForm.image.value;
+    ajouterPlant(id,name, scientificName, category, exposition, watering, quantity, price,image)
     createPlantForm.reset()
     formContainer.classList.add("hidden")
 

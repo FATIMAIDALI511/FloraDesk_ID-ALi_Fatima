@@ -72,19 +72,6 @@ function searchPlantsByName(){
 
 }
 
-//utils:======================================================================================
-
-//Create Elements:""""""""""""""""""""""""""""""""""""""""""
-//creation d'alert lorsque la quantity est inferieur ou egal 5:
-
-//create statistique valeur :
-
-
-
-
-
-//
-
 
 
 

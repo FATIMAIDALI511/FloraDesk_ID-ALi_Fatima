@@ -1,4 +1,5 @@
 //affichage:
+let defaulImageUrl="https://static.vecteezy.com/system/resources/thumbnails/026/982/457/small_2x/continuous-one-line-drawing-potted-plants-with-five-growing-leaves-are-used-for-ornamental-plants-ornamental-plants-to-beautify-the-living-room-single-line-draw-design-graphic-illustration-png.png"
 function afficherData(plants){
 
     cardsPlant.textContent=""
@@ -59,9 +60,11 @@ if(plant.quantity<=5){
 }
 
 //ajouter Plant:""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-function ajouterPlant(id,name, scientificName, category, exposition, watering, quantity, price){
-    let plant={id,name, scientificName, category, exposition, watering, quantity, price}
-    plants.push(plant)
+function ajouterPlant(id,name, scientificName, category, exposition, watering, quantity, price,image=""){
+  if(!image)image=defaulImageUrl
+    let plant={id,name, scientificName, category, exposition, watering, quantity, price,image}
+    //   plant.image="https://tse4.mm.bing.net/th/id/OIP.hXWwNOQw15ZVWKlMs-xv0wAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    plants.unshift(plant)
 
     statistique(plants)
     afficherData(plants)
@@ -89,16 +92,18 @@ function modifierPlants(){
      if(confirm("are you sure you want to modifier this plant's ?")){
             let plant= plants.find(plant=>plant.id==createPlantForm.id.value)
          console.log(createPlantForm.id.value);
-            plant.name= createPlantForm.name.value;
+        plant.name= createPlantForm.name.value;
         plant.scientificName=createPlantForm.scientificName.value;
         plant.category=createPlantForm.category.value;
        plant.exposition= createPlantForm.exposition.value;
         plant.watering=createPlantForm.watering.value;
         plant.price=Number(createPlantForm.price.value);
         plant.quantity=Number(createPlantForm.quantity.value);
-        afficherData(plants)
-        statistique(plants)
-         createPlantForm.id.value=""
+        
+        plant.image=createPlantForm.image.value || defaulImageUrl;
+        afficherData(plants);
+        statistique(plants);
+         createPlantForm.id.value="";
         }
 }
 
@@ -125,6 +130,7 @@ function remplirFormForModification(){
         createPlantForm.watering.value=plant.watering;
         createPlantForm.price.value=plant.price;
         createPlantForm.quantity.value=plant.quantity; 
+        createPlantForm.image.value=plant.image
 
     })
    })

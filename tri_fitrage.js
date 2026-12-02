@@ -7,7 +7,7 @@ function TriData(plants){
     }
     if(triCards.value=="Z-A"){
          plants.sort((plant1, plant2)=>plant2.name.localeCompare(plant1.name) )
-    }
+    } 
     if(triCards.value=="prixCroissant"){
         plants.sort((plant1,plant2)=>plant1.price-plant2.price)
 
