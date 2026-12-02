@@ -1,3 +1,6 @@
+let plants=[]
+//selection:
+
 let cardsPlant=document.getElementById("cards-plant")
 
 let referenceCard=document.getElementById("reference-card")
@@ -7,73 +10,26 @@ let stockCritique= document.getElementById("stock-critique")
 
 let selectCatigory=document.getElementById("select-catigory")
 let triCards=document.getElementById('Tri-cards')
-// console.log(TtriCards)
-
-//Tri l'affichage des cards:
-function TriData(plants){
-    triCards.addEventListener("change",()=>{
-   
-    
-    if(triCards.value=="A-Z") {
-        
-       plants.sort((plant1, plant2)=>plant1.name.localeCompare(plant2.name) )   
-    }
-    if(triCards.value=="Z-A"){
-         plants.sort((plant1, plant2)=>plant2.name.localeCompare(plant1.name) )
-    }
-    if(triCards.value=="prixCroissant"){
-        plants.sort((plant1,plant2)=>plant1.price-plant2.price)
-
-    }
-    if(triCards.value=="prixDécroissant"){
-        plants.sort((plant1,plant2)=>plant2.price-plant1.price)
-
-    }
-    if(triCards.value=="quantiteCroissant"){
-        plants.sort((plant1,plant2)=>plant1.quantity-plant2.quantity)
-
-    }
-    if(triCards.value=="quantiteDecroissant"){
-        plants.sort((plant1,plant2)=>plant2.quantity-plant1.quantity)
-
-    }
-     afficherData(plants)
-
-    
-})
-
-}
 
 
+let searchPlants=document.getElementById('search-plants')
 
+let createPlantForm= document.forms['create-plant-form']
 
-//filter data par categorie:
-function filterDataParCategorie(plants){
-    selectCatigory.addEventListener("change",()=>{
-        let plantsFound= plants.filter(plant=>plant.category.includes(selectCatigory.value))
-afficherData(plantsFound)
-
-})
-   
-}
-// console.log( selectCatigory.value)
-
-// console.log(cardsPlant)
-
-//fetch Data from file json:
-
+//fetch data:
 async function getData(){
     try{
         let response= await fetch('plants.json')
         if(!response.ok) throw new Error(`ERROR: ${response.status}`)
         let data= await response.json()
-    // console.log(data)
-    let plants=data.plants
-    // console.log(plants)
+        plants=data.plants
+    
          afficherData(plants)
          statistique(plants)
          filterDataParCategorie(plants)
          TriData(plants)
+         searchPlantsByName(plants)
+         console.log(plants)
 
     }catch(error){
         console.log(error.message)
@@ -82,12 +38,14 @@ async function getData(){
 }
 
 
-getData()
-//affichage:
+//CRUD:================================================================================================================================
+
+//affichage:""""""""""""""""""""""""""""""""""""""""""""""""""
 function afficherData(plants){
-    cardsPlant.innerHTML=""
+    cardsPlant.textContent=""
+
     plants.forEach(plant => {
-        //article:
+        
         cardsPlant.innerHTML+=`
         <article class="card border-2 rounded-lg border-[#E5EBE7] h-[22rem] p-3 flex flex-col justify-between gap-2 bg-[#ffffff]" id="${plant.id}">
                     <div class="h-1/2">
@@ -137,19 +95,163 @@ if(plant.quantity<=5){
 }        
     });
 }
+
+//ajouter Plant:""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+function ajouterPlant(name, scientificName, category, exposition, watering, quantity, price){
+    let plant={name, scientificName, category, exposition, watering, quantity, price}
+    plants.push(plant)
+    afficherData(plants)  
+    referenceCard.textContent="";
+    statistique(plants)
+}
+
+
+
+
+
+//logique:=============================================================================================================
+
+
+
+
+
+//evenement:==========================================================================================================
+
+
+
+
+
+//utils:======================================================================================
+//Create Elements:""""""""""""""""""""""""""""""""""""""""""
 //creation d'alert lorsque la quantity est inferieur ou egal 5:
 function alertStockCritique(article){
+    //apdate replace
 
         let span=document.createElement("span")
         span.textContent="stock critique"
         span.className="border px-2 bg-[#EF7775] rounded font-bold absolute self-end animate-bounce"
-        article.classList.remove("border-[#E5EBE7]")
-        // article.classList.add("border")
-        article.classList.add("border-[#EF7775]")
-        // article.classList.add("animate-bounce")
+        article.classList.replace("border-[#E5EBE7]","border-[#EF7775]")
+        // article.classList.remove("")
+
+        // article.classList.add("")
         article.append(span)
     
 }
+
+
+
+createPlantForm.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    let name=createPlantForm.name.value;
+    let scientificName=createPlantForm.scientificName.value
+    let category=createPlantForm.category.value;
+    let exposition=createPlantForm.exposition.value;
+    let watering=createPlantForm.watering.value;
+    let quantity=createPlantForm.quantity.value;
+    let price=createPlantForm.price.value;
+    ajouterPlant(name, scientificName, category, exposition, watering, quantity, price)
+
+})
+
+
+
+
+
+// search plants by name :
+function searchPlantsByName(plants){
+    searchPlants.addEventListener("keyup",()=>{
+       let plantsFound =plants.filter(plant=>plant.name.toLowerCase().includes(searchPlants.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(searchPlants.value.toLowerCase()))
+       if(plantsFound.length!=0){
+        afficherData(plantsFound)
+       }
+       else{
+        emptyState()
+       }
+       
+})
+
+
+}
+
+
+//EmptyState function
+function emptyState(){
+    //create article:
+    cardsPlant.innerHTML=`<article class="flex w-full justify-center h-80 items-center col-span-3">
+                    <div class=" flex">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-16 " viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 5H7.5C6.12 5 5 6.12 5 7.5v11C5 19.88 6.12 21 7.5 21h4.45M19 11.32V7.5C19 6.12 17.88 5 16.5 5H15" />
+                            <path
+                                d="M10.25 3h3.5c.69 0 1.25.56 1.25 1.25v2c0 .69-.56 1.25-1.25 1.25h-3.5C9.56 7.5 9 6.94 9 6.25v-2C9 3.56 9.56 3 10.25 3" />
+                            <circle cx="17.25" cy="17.25" r="2.5" />
+                            <path d="m19.1 19.1 2.15 2.15" />
+                        </svg>
+                        <p>no resulat find</p>
+                    </div>
+                </article>`
+}
+
+
+//Tri l'affichage des cards:
+function TriData(plants){
+    triCards.addEventListener("change",()=>{
+           
+    if(triCards.value=="A-Z") {
+        
+       plants.sort((plant1, plant2)=>plant1.name.localeCompare(plant2.name) )   
+    }
+    if(triCards.value=="Z-A"){
+         plants.sort((plant1, plant2)=>plant2.name.localeCompare(plant1.name) )
+    }
+    if(triCards.value=="prixCroissant"){
+        plants.sort((plant1,plant2)=>plant1.price-plant2.price)
+
+    }
+    if(triCards.value=="prixDécroissant"){
+        plants.sort((plant1,plant2)=>plant2.price-plant1.price)
+
+    }
+    if(triCards.value=="quantiteCroissant"){
+        plants.sort((plant1,plant2)=>plant1.quantity-plant2.quantity)
+
+    }
+    if(triCards.value=="quantiteDecroissant"){
+        plants.sort((plant1,plant2)=>plant2.quantity-plant1.quantity)
+
+    }
+     afficherData(plants)
+
+    
+})
+
+}
+
+
+
+
+//filter data par categorie:
+function filterDataParCategorie(plants){
+    selectCatigory.addEventListener("change",()=>{
+        let plantsFound= plants.filter(plant=>plant.category.includes(selectCatigory.value))
+afficherData(plantsFound)
+
+})
+   
+}
+// console.log( selectCatigory.value)
+
+// console.log(cardsPlant)
+
+//fetch Data from file json:
+
+
+
+
+getData()
+
+
 
 //create statistique valeur :
 function createStaticValue(articlId,text="",nbr){
@@ -170,27 +272,36 @@ function createStaticValue(articlId,text="",nbr){
 
 //staics:
 function statistique(plants){
+
+
     createStaticValue(referenceCard,"Références total",plants.length)
     createStaticValue(quantitGlobal,"Quantité en stock",quantityGlobal(plants))
     createStaticValue(stockCritique,"Stock critique",stockCritiqueNbr(plants))
     createStaticValue(valeurInventaire,"Valeur de l'inventaire",valeurInventaireNbr(plants))
+
 }
 function valeurInventaireNbr(plants){
+    return plants.reduce((acc,plant)=>acc+plant.price*plant.quantity,0)
 
-    let nbrValueInventaire=0;
-    plants.forEach(plant=>{
-        nbrValueInventaire+=plant.quantity*plant.price
-    })
-    return nbrValueInventaire
+    // let nbrValueInventaire=0;
+    // plants.forEach(plant=>{
+    //     nbrValueInventaire+=plant.quantity*plant.price
+    // })
+    // return nbrValueInventaire
 }
 function stockCritiqueNbr(plants){
-   
-    let nembreStockCritique=0;
-    plants.forEach(plant=>{
-        if(plant.quantity<=5) nembreStockCritique++
-    })
-    return nembreStockCritique
+    let stockCritiqueTable= plants.filter(plant=>plant.quantity<=5);
+    return stockCritiqueTable.length
 }
 function quantityGlobal(plants){
      return plants.reduce((acc,plant)=>acc+plant.quantity,0)   
+}
+
+//utils 
+function createElementHTML(tag,classes="",text=""){
+    let baliseHTML=document.createElement(tag)
+    baliseHTML.textContent=text;
+    baliseHTML.classList=classes;
+    return baliseHTML;
+
 }
