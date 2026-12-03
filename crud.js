@@ -3,6 +3,7 @@ let defaulImageUrl="https://static.vecteezy.com/system/resources/thumbnails/026/
 function afficherData(plants){
 
     cardsPlant.textContent=""
+    console.log(plants)
 
     plants.forEach(plant => {
         
@@ -60,14 +61,17 @@ if(plant.quantity<=5){
 }
 
 //ajouter Plant:""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-function ajouterPlant(id,name, scientificName, category, exposition, watering, quantity, price,image=""){
-  if(!image)image=defaulImageUrl
-    let plant={id,name, scientificName, category, exposition, watering, quantity, price,image}
-    //   plant.image="https://tse4.mm.bing.net/th/id/OIP.hXWwNOQw15ZVWKlMs-xv0wAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-    plants.unshift(plant)
+function ajouterPlant(plant){
+  if(!plant.image)plant.image=defaulImageUrl
+    
+    console.log(plant.price)
+         plants.unshift(plant);
+   
 
     statistique(plants)
     afficherData(plants)
+    localStorage.setItem("plants",JSON.stringify(plants))
+
     
      
 }
@@ -83,6 +87,7 @@ function supprimerPlants(){
             statistique(plants);
             afficherData(plants);
             } 
+            localStorage.setItem("plants",JSON.stringify(plants))
         })
     })
 }
@@ -101,6 +106,7 @@ function modifierPlants(){
         plant.quantity=Number(createPlantForm.quantity.value);
         
         plant.image=createPlantForm.image.value || defaulImageUrl;
+        localStorage.setItem("plants",JSON.stringify(plants))
         afficherData(plants);
         statistique(plants);
          createPlantForm.id.value="";
@@ -108,13 +114,11 @@ function modifierPlants(){
 }
 
 function remplirFormForModification(){
-    // console.log(createPlantForm.id.value)
     let modifierBtns=document.querySelectorAll(".modifier")
    modifierBtns.forEach(btn=>{
     btn.addEventListener("click",(event)=>{
         formContainer.classList.remove("hidden")
 
-        //  console.log("hhhhhh",ajouterPlantBtn)
         formButton.textContent="modifier"
     
         let id=event.currentTarget.dataset.id

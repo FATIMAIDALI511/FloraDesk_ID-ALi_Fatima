@@ -9,7 +9,12 @@
 </head>
 
 <body class="flex">
-    <nav class="w-1/5  max-sm:hidden border-red bg-[#183830] px-2 flex flex-col h-screen  sticky top-0 justify-between">
+    <div id="loader" class="flex flex-col gap-3 grow items-center p-6 h-[20rem] justify-center h-screen ">
+        <H1 class="text-3xl font-bold text-[#183830] pb-[9rem]"> Bonjour chez FloraDesk!</H1>
+            <div class="w-15 h-15 border-4 border-gray-300 border-gray border-t-purple-600 rounded-full animate-spin" ></div>
+            <p class="text-sm text-gray-500 font-bold">loading data will take some time please wait</p>
+        </div>
+    <nav class="w-1/5 hidden  max-sm:hidden border-red bg-[#183830] px-2 flex flex-col h-screen  sticky top-0 justify-between" id="nav-bar">
         <div class="flex flex-col gap-4">
             <div class="border-b border-[#818680] rounded h-min w-full flex justify-center pt-4  pb-2">
                 <h2 class="font-bold text-3xl text-white">FloraDesk</h2>
@@ -35,7 +40,7 @@
                                 clipRule="evenodd" />
                         </svg>
 
-                        <a href="">Statiques</a>
+                        <a href="#static">Statiques</a>
 
                     </h4>
                     <h4 class="px-2 text-white flex gap-2">
@@ -47,7 +52,7 @@
                             <path d="M12 9q.5-4.66-4-6-.5 4.66 4 6" />
                             <path d="M6 21h12" />
                         </svg>
-                        <a href="">Plants</a>
+                        <a href="#main-section">Plants</a>
 
                     </h4>
 
@@ -99,7 +104,7 @@
                                     <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
                                     <input type="text" name="name" id="name-commun"
                                         class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs "
-                                        placeholder="Type plant name" required="">
+                                        placeholder="Type plant name">
 
                                 </div>
                                 <div>
@@ -107,7 +112,7 @@
                                         Sintific</label>
                                     <input type="text" name="scientificName" id="name-sintific"
                                         class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base block w-full px-3 py-2.5 shadow-xs "
-                                        placeholder="Type plant name" required>
+                                        placeholder="Type plant name">
 
                                 </div>
 
@@ -116,13 +121,13 @@
                         </div>
                         <div class="col-span-2 sm:col-span-1">
                             <label for="price" class="block mb-2.5 text-sm font-medium text-heading">Price</label>
-                            <input type="number" name="price" id="price"
+                            <input type="text" name="price" id="price"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs "
                                 placeholder="2999 DH" required="">
                         </div>
                         <div class="col-span-2 sm:col-span-1">
                             <label for="quantite" class="block mb-2.5 text-sm font-medium text-heading">Quantité</label>
-                            <input type="number" name="quantity" id="quantite"
+                            <input type="text" name="quantity" id="quantite"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs "
                                 placeholder="29" required="">
                         </div>
@@ -164,10 +169,12 @@
                             </select>
                         </div>
                         <div class="col-span-2">
-                            <label for="image-url" class="block mb-2.5 text-sm font-medium text-heading">Image URL</label>
+                            <label for="image-url" class="block mb-2.5 text-sm font-medium text-heading">Image
+                                URL</label>
                             <input type="url" name="image" id="image"
-                                class="block bg-neutral-secondary-medium border   rounded-base  block w-full  text-sm py-2.5 px-3 shadow-xs " placeholder="image url">
-                            
+                                class="block bg-neutral-secondary-medium border   rounded-base  block w-full  text-sm py-2.5 px-3 shadow-xs "
+                                placeholder="image url">
+
 
                         </div>
                     </div>
@@ -190,9 +197,7 @@
             </div>
         </div>
     </div>
-    <main class="w-4/5  p-4 bg-[#F0F8F8] flex flex-col gap-2">
-        <!-- modal main -->
-
+    <main class="w-4/5  p-4 bg-[#F0F8F8] flex flex-col gap-2 hidden" id="main">
 
         <section class="main-header ">
             <div>
@@ -203,7 +208,6 @@
                         <p class="text-sm text-[#737D79]">Voici un aperçu de votre pépinière aujourd'hui.</p>
 
                     </div>
-                    <!-- <button class="p-2 rounded-xl h-min self-center bg-[#38834F]">Ajouter une plante</button> -->
                     <button id="ajouter-plant" name=""
                         class=" p-2 rounded-xl h-min self-center bg-[#38834F]    border  shadow-xs  leading-5 rounded-base px-4 py-2.5 focus:outline-none"
                         type="button">
@@ -213,14 +217,7 @@
             </div>
             <div class="flex flex-col md:flex-row">
                 <div class="w-3/5">
-                    <!-- <div class=" flex  px-2">
-                    <div class="grow">
-                        <H1 class="text-3xl font-bold text-[#183830]"> Bonjour !</H1>
-                        <p class="text-sm text-[#737D79]">Voici un aperçu de votre pépinière aujourd'hui.</p>
-
-                    </div>
-                    <button class="p-2 rounded-xl h-min self-center bg-[#38834F]">Ajouter une plante</button>
-                </div> -->
+                  
 
                     <div class="static-cards grid grid-cols-1 md:grid-cols-2 gap-2 p-2" id="static">
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
@@ -234,10 +231,7 @@
                             <div>
 
                             </div>
-                            <!-- <div class="flex  flex-col grow">
-                                <p class="text-3xl font-bold">24</p>
-                                <p class="text-sm  self-center text-[#183830] font-bold">Références total</p>
-                            </div> -->
+                          
 
                         </articl>
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
@@ -253,11 +247,7 @@
                             <div>
 
                             </div>
-                            <!-- <div class="flex  flex-col grow">
-                                <p class="text-3xl font-bold">1 250</p>
-                                <p class="text-sm  self-center text-[#183830] font-bold">Quantité en stock</p>
-
-                            </div> -->
+                         
 
                         </articl>
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
@@ -272,11 +262,7 @@
                             <div>
 
                             </div>
-                            <!-- <div class="flex  flex-col grow">
-                                <p class="text-3xl font-bold ">1875 DH</p>
-                                <p class="text-sm  self-center text-[#183830] font-bold ">Valeur de l'inventaire</p>
-                            </div> -->
-
+                        
                         </articl>
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
                             id="stock-critique">
@@ -291,12 +277,6 @@
                             <div>
 
                             </div>
-                            <!-- <div class="flex  flex-col grow">
-                                <p class="text-3xl font-bold">24</p>
-                                <p class="text-sm  self-center text-[#183830] font-bold">Stock critique</p>
-
-                            </div> -->
-
                         </articl>
                     </div>
                 </div>
@@ -344,48 +324,12 @@
                     <div class="m-4 border border-white rounded-lg bg-[#E0F0E0] self-center">
                         <p class="p-2 text-lg">Risque de pluie : réduire l'arrosage extérieur</p>
                     </div>
-
-
-
-
-                    <!-- <div class="flex justify-center gap-4">
-                        <div class="text-white">
-                            <p>la pluit</p>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.25" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M7.75 13.58a3.4 3.4 0 0 1 .02-6.8 4.67 4.67 0 0 1 9.32.11 3.4 3.4 0 0 1-.84 6.69Z" />
-                                <path d="m8.75 17-.38 1m4.38-1-.38 1m4.38-1-.38 1m-5.62 2.25-.38 1m4.38-1-.38 1" />
-                            </svg>
-
-                            <p>20mm</p>
-
-                        </div>
-                        <div class="text-white">
-                            <p>le vent:</p>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.25" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M3.25 10H13.5a2.75 2.75 0 1 0-2.38-4.12M3.25 14h14.5a2.75 2.75 0 1 1-2.38 4.12M3.25 18h6.5" />
-                            </svg>
-                            <p>8-12 KM/H</p>
-                        </div>
-
-                    </div>
-                    <div class="border p-2 m-3 rounded">
-                        <p class="text-white font-bold">Consiel:</p>
-                        <p class="text-white">Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
-                    </div> -->
-
-
                 </div>
 
             </div>
 
         </section>
-        <section class="border p-3 rounded-xl bg-[#E0F0E0]">
+        <section class="border p-3 rounded-xl bg-[#E0F0E0]" id="main-section">
             <div class=" mt-3  flex gap-2">
                 <input type="text" placeholder="search" id="search-plants"
                     class="border-2 border-[#676867] px-2 rounded w-full bg-[#F0F8F8]">
@@ -400,7 +344,7 @@
                 </div>
                 <div>
                     <select name="" id="Tri-cards" class="px-2 border rounded border-[#676867]">
-                        <option value="normal">Tri</option>
+                        <option value=" ">Tri</option>
 
                         <option value="A-Z">Par Nom: A-Z</option>
                         <option value="Z-A">Par Nom: Z-A</option>
@@ -419,131 +363,6 @@
             </div>
 
             <div class="cards-plant grid grid-cols-1 md:grid-cols-3  mt-6 rounded gap-4" id="cards-plant">
-
-
-
-                <!-- <article class="border-2 rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
-                    <img src="OIP.vnI_SoTxXGT2bfuJmshuWAHaE8.png" alt="" class="rounded">
-                    <h3 class="text-lg font-bold">Laurier Rose</h3>
-                    <p class="text-sm text-[#737D79]">Nerium oleander</p>
-                    <p class="px-2 rounded bg-[#387050] text-black w-max">Plante ornementale</p>
-                    <div class=" flex justify-between">
-                        <div class="flex gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-6 border rounded-full border-[#2F9E6B] "
-                                viewBox="0 0 24 24" fill="#2F9E6B">
-                                <path fill="none" stroke="#2F9E6B" stroke-linecap="round" stroke-linejoin="round"
-                                    stroke-width="2.5" d="M3.5 3v18m17-18v18m-17-10h17m-17 9h17" />
-                                <path
-                                    d="M7.92 4.13h2.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.17.1.29.26.36.43.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v2.3H7.03A1.03 1.03 0 0 1 6 7.47V4.82c.07-.15.18-.28.33-.37.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m7 2h1.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.14.08.25.21.32.34v1.197a.513.513 0 0 1-.513.513H12.63v-.31c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.07-.17.19-.32.35-.42.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m2.62 7.75c.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v1.61a.69.69 0 0 1-.69.69H6.823a.693.693 0 0 1-.693-.693V15.19c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.06-.14.15-.27.28-.37h10.5c.13.1.23.24.29.38z" />
-                            </svg>
-                            <p class="font-bold">23 en stock</p>
-                        </div>
-                        <p class="font-bold">13 DH</p>
-                    </div>
-
-
-                    <div class="flex justify-between">
-                        <button class=" px-3 border rounded"> Modifier</button>
-                        <button class=" px-3 border rounded">supprimer</button>
-
-                    </div>
-                </article> -->
-                <!-- <article class="border-2 rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
-                    <img src="OIP.vnI_SoTxXGT2bfuJmshuWAHaE8.png" alt="" class="rounded">
-                    <h3 class="text-lg font-bold">Laurier Rose</h3>
-                    <p class="text-sm text-[#737D79]">Nerium oleander</p>
-                    <p class="px-2 rounded bg-[#387050] text-black w-max">Plante ornementale</p>
-                    <div class=" flex justify-between">
-                        <div class="flex gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-6 border rounded-full border-[#2F9E6B] "
-                                viewBox="0 0 24 24" fill="#2F9E6B">
-                                <path fill="none" stroke="#2F9E6B" stroke-linecap="round" stroke-linejoin="round"
-                                    stroke-width="2.5" d="M3.5 3v18m17-18v18m-17-10h17m-17 9h17" />
-                                <path
-                                    d="M7.92 4.13h2.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.17.1.29.26.36.43.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v2.3H7.03A1.03 1.03 0 0 1 6 7.47V4.82c.07-.15.18-.28.33-.37.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m7 2h1.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.14.08.25.21.32.34v1.197a.513.513 0 0 1-.513.513H12.63v-.31c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.07-.17.19-.32.35-.42.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m2.62 7.75c.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v1.61a.69.69 0 0 1-.69.69H6.823a.693.693 0 0 1-.693-.693V15.19c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.06-.14.15-.27.28-.37h10.5c.13.1.23.24.29.38z" />
-                            </svg>
-                            <p class="font-bold">23 en stock</p>
-                        </div>
-                        <p class="font-bold">13 DH</p>
-                    </div>
-
-
-                    <div class="flex justify-between">
-                        <button class=" px-3 border rounded">Modifier</button>
-                        <button class=" px-3 border rounded">supprimer</button>
-
-                    </div>
-                </article> -->
-                <!-- mon article -->
-                <!-- <article class="card border-2 h-min rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
-                    <div class="h-1/2">
-                        <img src="OIP.vnI_SoTxXGT2bfuJmshuWAHaE8.png" alt="" class="rounded h-full w-full">
-
-                    </div>
-                    <div class="flex flex-col gap-2">
-                         <div class="flex items-center justify-between">
-                        <div>
-                            <h3 class="text-lg font-bold">Laurier Rose</h3>
-                        <p class="text-sm text-[#737D79]">Nerium oleander</p>
-
-                        </div>
-                        
-                        <p class="px-2 rounded bg-[#387050] text-black w-max">Plante ornementale</p>
-                    </div>
-
-                    <div class=" flex justify-between">
-                        <div class="flex gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-6 border rounded-full border-[#2F9E6B] "
-                                viewBox="0 0 24 24" fill="#2F9E6B">
-                                <path fill="none" stroke="#2F9E6B" stroke-linecap="round" stroke-linejoin="round"
-                                    stroke-width="2.5" d="M3.5 3v18m17-18v18m-17-10h17m-17 9h17" />
-                                <path
-                                    d="M7.92 4.13h2.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.17.1.29.26.36.43.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v2.3H7.03A1.03 1.03 0 0 1 6 7.47V4.82c.07-.15.18-.28.33-.37.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m7 2h1.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.14.08.25.21.32.34v1.197a.513.513 0 0 1-.513.513H12.63v-.31c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.07-.17.19-.32.35-.42.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m2.62 7.75c.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v1.61a.69.69 0 0 1-.69.69H6.823a.693.693 0 0 1-.693-.693V15.19c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.06-.14.15-.27.28-.37h10.5c.13.1.23.24.29.38z" />
-                            </svg>
-                            <p class="font-bold">23 en stock</p>
-                        </div>
-                        <p class="font-bold">13 DH</p>
-                    </div>
-
-
-                    <div class="flex justify-between">
-                        <button class=" px-6 py-2 border rounded">Modifier</button>
-                        <button class=" px-3 py-2 border rounded">supprimer</button>
-
-                    </div>
-
-                    </div>
-                    
-                   
-                </article> -->
-                <!-- <article class="border-2 rounded-lg border-[#E5EBE7]  p-3 flex flex-col gap-2 bg-[#ffffff]">
-                    <img src="OIP.vnI_SoTxXGT2bfuJmshuWAHaE8.png" alt="" class="rounded">
-                    <h3 class="text-lg font-bold">Laurier Rose</h3>
-                    <p class="text-sm text-[#737D79]">Nerium oleander</p>
-                    <p class="px-2 rounded bg-[#387050] text-black w-max">Plante ornementale</p>
-                    <div class=" flex justify-between">
-                        <div class="flex gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-6 border rounded-full border-[#2F9E6B] "
-                                viewBox="0 0 24 24" fill="#2F9E6B">
-                                <path fill="none" stroke="#2F9E6B" stroke-linecap="round" stroke-linejoin="round"
-                                    stroke-width="2.5" d="M3.5 3v18m17-18v18m-17-10h17m-17 9h17" />
-                                <path
-                                    d="M7.92 4.13h2.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.17.1.29.26.36.43.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v2.3H7.03A1.03 1.03 0 0 1 6 7.47V4.82c.07-.15.18-.28.33-.37.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m7 2h1.17c.25-.13.53-.14.78-.02.17 0 .33.04.48.13.06.04.12.08.17.13.05.02.11.05.16.08.14.08.25.21.32.34v1.197a.513.513 0 0 1-.513.513H12.63v-.31c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.07-.17.19-.32.35-.42.05-.03.1-.06.15-.08.05-.05.1-.1.17-.13.15-.09.31-.14.48-.13.1-.05.21-.07.31-.08.16-.01.33.02.48.1m2.62 7.75c.17.17.27.41.26.66.06.14.09.3.08.46.01.07.01.14 0 .2v1.61a.69.69 0 0 1-.69.69H6.823a.693.693 0 0 1-.693-.693V15.19c-.01-.06-.01-.12 0-.19-.02-.15.01-.31.07-.44-.01-.26.09-.51.28-.69.06-.14.15-.27.28-.37h10.5c.13.1.23.24.29.38z" />
-                            </svg>
-                            <p class="font-bold">23 en stock</p>
-                        </div>
-                        <p class="font-bold">13 DH</p>
-                    </div>
-
-
-                    <div class="flex justify-between">
-                        <button class=" px-3 border rounded">Modifier</button>
-                        <button class=" px-3 border rounded">supprimer</button>
-
-                    </div>
-                </article> -->
-
-
             </div>
 
 
@@ -551,7 +370,7 @@
 
 
     </main>
-
+    <script src="validation.js"></script>
     <script src="utils.js"></script>
     <script src="crud.js"></script>
     <script src="logique.js"></script>

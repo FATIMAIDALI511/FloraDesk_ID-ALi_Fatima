@@ -23,17 +23,25 @@ createPlantForm.addEventListener("submit",(event)=>{
     
     
 
+//hosting:
+
     let id=Date.now()
     let name=createPlantForm.name.value;
     let scientificName=createPlantForm.scientificName.value
     let category=createPlantForm.category.value;
     let exposition=createPlantForm.exposition.value;
     let watering=createPlantForm.watering.value;
+    
     let quantity=Number(createPlantForm.quantity.value);
     let price=Number(createPlantForm.price.value);
     let image=createPlantForm.image.value;
-    ajouterPlant(id,name, scientificName, category, exposition, watering, quantity, price,image)
+    let plant={id,name, scientificName, category, exposition, watering, quantity, price,image}
+
+   if(validation(plant)) {
+    ajouterPlant(plant)
     createPlantForm.reset()
     formContainer.classList.add("hidden")
+
+   }
 
 })
