@@ -1,4 +1,5 @@
 function validation(plant){
+           
     try{
        isNotEmpty({name:"name",value:plant.name});
   prixValidation(plant.price);
@@ -6,11 +7,19 @@ function validation(plant){
    return true;
 
     }catch(error){
-        let input= createPlantForm.elements[error.inputName];
+        // let spans=createPlantForm.elements[span]
+       
+    
+ let input= createPlantForm.elements[error.inputName];
+if(input.nextElementSibling){
+    input.nextElementSibling.remove()
+}
         let span =document.createElement("span")
         span.textContent=`${error.message}`;
         span.classList="font-bold text-[#ff0000] text-sm"
         input.after(span)
+
+
         return false
     }
     
@@ -25,8 +34,8 @@ function isNotEmpty(obj){
 }
 
 function prixValidation(price){
-    let regex=/^\d+(\.\d+)?$/
-    if(!regex.test(price)) {
+    let regex=/^[+]?[1-9]*.[0-9]+$/
+    if(!regex.test(price) && price==0) {
         let error = new Error("the prix should be a positif value!!");
         error.inputName="price";
         throw error
@@ -34,7 +43,7 @@ function prixValidation(price){
 }
 
 function quantityValidation(quantity){
-    let regex=/^[0-9]+$/
+    let regex=/^[1-9]+$/
     if(!regex.test(quantity)){
         let error =new Error("the quantity should be an integer number!");
         error.inputName="quantity";

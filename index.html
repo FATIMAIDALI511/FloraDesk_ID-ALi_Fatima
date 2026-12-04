@@ -11,10 +11,11 @@
 <body class="flex">
     <div id="loader" class="flex flex-col gap-3 grow items-center p-6 h-[20rem] justify-center h-screen ">
         <H1 class="text-3xl font-bold text-[#183830] pb-[9rem]"> Bonjour chez FloraDesk!</H1>
-            <div class="w-15 h-15 border-4 border-gray-300 border-gray border-t-purple-600 rounded-full animate-spin" ></div>
-            <p class="text-sm text-gray-500 font-bold">loading data will take some time please wait</p>
-        </div>
-    <nav class="w-1/5 hidden  max-sm:hidden border-red bg-[#183830] px-2 flex flex-col h-screen  sticky top-0 justify-between" id="nav-bar">
+        <div class="w-15 h-15 border-4 border-gray-300 border-gray border-t-purple-600 rounded-full animate-spin"></div>
+        <p class="text-sm text-gray-500 font-bold">loading data will take some time please wait</p>
+    </div>
+    <nav class="w-1/5 hidden  max-sm:hidden border-red bg-[#183830] px-2 flex flex-col h-screen  sticky top-0 justify-between"
+        id="nav-bar">
         <div class="flex flex-col gap-4">
             <div class="border-b border-[#818680] rounded h-min w-full flex justify-center pt-4  pb-2">
                 <h2 class="font-bold text-3xl text-white">FloraDesk</h2>
@@ -83,15 +84,7 @@
                     <h3 class="text-lg font-medium text-heading">
                         Create new plant
                     </h3>
-                    <button type="button"
-                        class="text-body hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center">
-                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M6 18 17.94 6M18 18 6.06 6" />
-                        </svg>
-                        <span class="sr-only">Close modal</span>
-                    </button>
+
                 </div>
                 <!-- Modal body -->
                 <form name="create-plant-form">
@@ -123,20 +116,20 @@
                             <label for="price" class="block mb-2.5 text-sm font-medium text-heading">Price</label>
                             <input type="text" name="price" id="price"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs "
-                                placeholder="2999 DH" required="">
+                                placeholder="2999 DH">
                         </div>
                         <div class="col-span-2 sm:col-span-1">
                             <label for="quantite" class="block mb-2.5 text-sm font-medium text-heading">Quantité</label>
                             <input type="text" name="quantity" id="quantite"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs "
-                                placeholder="29" required="">
+                                placeholder="29">
                         </div>
 
                         <div class="col-span-2 sm:col-span-1">
                             <label for="category" class="block mb-2.5 text-sm font-medium text-heading">Category</label>
                             <select id="category" name="category" required
                                 class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs ">
-                                <option value="">Select category</option>
+                                <option value="" selected disabled>Select category</option>
                                 <option value="Plante d'intérieur">Plante d'intérieur</option>
                                 <option value="Aromatique">Aromatique</option>
                                 <option value="Arbre fruitier">Arbre fruitier</option>
@@ -149,7 +142,7 @@
 
                             <select id="exposition" name="exposition" required
                                 class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs ">
-                                <option value="">Choisir l'exposition</option>
+                                <option value="" selected disabled>Choisir l'exposition</option>
                                 <option value="Plein soleil">Plein soleil</option>
                                 <option value="Lumière indirecte">Lumière indirecte</option>
                                 <option value="Mi-ombre">Mi-ombre</option>
@@ -187,11 +180,12 @@
                                     stroke-width="2" d="M5 12h14m-7 7V5" />
                             </svg>
 
-                            Add new product
+                            Add new plant
 
                         </button>
                         <button type="button"
-                            class="text-body rounded bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
+                            class="text-body rounded bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+                            id="cancel">Cancel</button>
                     </div>
                 </form>
             </div>
@@ -217,7 +211,7 @@
             </div>
             <div class="flex flex-col md:flex-row">
                 <div class="w-3/5">
-                  
+
 
                     <div class="static-cards grid grid-cols-1 md:grid-cols-2 gap-2 p-2" id="static">
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
@@ -231,7 +225,7 @@
                             <div>
 
                             </div>
-                          
+
 
                         </articl>
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
@@ -247,7 +241,7 @@
                             <div>
 
                             </div>
-                         
+
 
                         </articl>
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
@@ -262,7 +256,7 @@
                             <div>
 
                             </div>
-                        
+
                         </articl>
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
                             id="stock-critique">
@@ -283,47 +277,29 @@
 
                 <div class="meteo md:w-2/5 w-full border rounded flex  flex-col bg-[#183830]">
                     <div class="w-full p-2 ">
-                        <input type="text" placeholder="search"
+                        <input type="text" placeholder="search" id="city-search"
                             class="border border-[#E5EBE7] px-2 rounded w-full bg-[#F0F8F8]">
                     </div>
-
-                    <h3 class=" text-3xl font-bold text-white flex justify-center mb-2">Beni Mellal</h3>
-                    <div class="grid grid-cols-3 gap-2 px-4">
-                        <div class="text-white flex flex-col items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-20 " viewBox="2 1 24 24"
+                    <div id="meteo-card">
+                        
+                        <div class="flex flex-col items-center">
+                            <p class="text-xl">descofer the weahter search by city name</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-30 text-white" viewBox="0 0 24 24"
                                 fill="currentColor">
-                                <path stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"
-                                    d="M7.75 13.58a3.4 3.4 0 0 1 .02-6.8 4.67 4.67 0 0 1 9.32.11 3.4 3.4 0 0 1-.84 6.69Z" />
-                                <path fill="none" stroke="#d4f1f9" stroke-linecap="round" stroke-linejoin="round"
-                                    stroke-width="2.25"
-                                    d="m8.75 17-.38 1m4.38-1-.38 1m4.38-1-.38 1m-5.62 2.25-.38 1m4.38-1-.38 1" />
+                                <path fill-rule="evenodd" stroke="currentColor" stroke-linejoin="round"
+                                    stroke-width="1.75"
+                                    d="M7 18.5c-2.21-.01-4-1.8-3.99-4.01s1.8-4 4.01-3.99c.24-2.87 2.66-5.07 5.54-5.04s5.25 2.28 5.43 5.16c.79.2 1.47.62 1.98 1.19-.62-.2-1.29-.31-1.97-.31-3.59 0-6.5 2.91-6.5 6.5 0 .17.01.33.02.5z"
+                                    clip-rule="evenodd" />
+                                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2.5" d="M15 17.25a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0" class="text-black" />
+                                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" 
+                                    stroke-width="2.5" d="M19.25 19.25 21 21" class="text-black " />
                             </svg>
-                            <p>20 mm</p>
-
                         </div>
-                        <div>
-                            <p class="text-white text-5xl font-bold">30 °C</p>
-                            <p class="text-xl text-white">la pluit</p>
-
-                        </div>
-                        <div class="border-l border-l-2 pl-6 self-center text-white">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-16" viewBox="1 2 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.25" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M3.25 10H13.5a2.75 2.75 0 1 0-2.38-4.12M3.25 14h14.5a2.75 2.75 0 1 1-2.38 4.12M3.25 18h6.5" />
-                            </svg>
-                            <p>8-12 KM/H</p>
-
-                        </div>
-
-
-
 
                     </div>
-                    <div class="m-4 border border-white rounded-lg bg-[#E0F0E0] self-center">
-                        <p class="p-2 text-lg">Risque de pluie : réduire l'arrosage extérieur</p>
-                    </div>
+
+
                 </div>
 
             </div>
@@ -374,6 +350,7 @@
     <script src="utils.js"></script>
     <script src="crud.js"></script>
     <script src="tri_fitrage_search.js"></script>
+    <script src="meteo.js"></script>
     <script src="app.js"></script>
 
 

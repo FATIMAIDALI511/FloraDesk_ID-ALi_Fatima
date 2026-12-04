@@ -26,6 +26,14 @@ let createPlantForm= document.forms['create-plant-form']
 
 let ajouterPlantBtn=document.getElementById("ajouter-plant")
 let formContainer=document.getElementById("form-container")
+let closeForm=document.getElementById("close-form")
+let cancelBtn=document.getElementById("cancel")
+cancelBtn.addEventListener("click",()=>{
+    formContainer.classList.add("hidden")
+})
+// closeForm.addEventListener("click",()=>{
+//     formContainer.classList.add("hidden")
+// })
 
 ajouterPlantBtn.addEventListener("click",()=>{
 
@@ -112,6 +120,8 @@ function quantityGlobal(plants){
 //applique une add event lisenner sur la form d'ajouter:
 createPlantForm.addEventListener("submit",(event)=>{
     event.preventDefault();
+    createPlantForm.querySelectorAll("span").forEach(span => span.remove());
+
 
     
     if(createPlantForm.id.value ){
