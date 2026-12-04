@@ -44,3 +44,14 @@ function filterDataParCategorie(){
 })
 
 }
+
+//search plants by name:
+function searchPlantsByName(){
+
+    searchPlants.addEventListener("keyup",()=>{
+       let plantsFound =plants.filter(plant=>plant.name.toLowerCase().includes(searchPlants.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(searchPlants.value.toLowerCase()))
+       
+       afficherData(plantsFound);       
+})
+
+}

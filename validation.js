@@ -4,7 +4,6 @@ function validation(plant){
   prixValidation(plant.price);
    quantityValidation(plant.quantity);
    return true;
-//    return true
 
     }catch(error){
         let input= createPlantForm.elements[error.inputName];
@@ -46,9 +45,3 @@ function quantityValidation(quantity){
         
 }
 
-// plant={
-//     name :"sara",
-//     prix:40,
-//     quantity:4
-
-// }

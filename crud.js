@@ -3,7 +3,11 @@ let defaulImageUrl="https://static.vecteezy.com/system/resources/thumbnails/026/
 function afficherData(plants){
 
     cardsPlant.textContent=""
-    console.log(plants)
+    if(plants.length==0){
+        let str="no resultat found"
+        emptyState(str)
+        return;
+    }
 
     plants.forEach(plant => {
         

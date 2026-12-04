@@ -18,7 +18,7 @@ function createStaticValue(articlId,text="",nbr){
 }
 
 //EmptyState function
-function emptyState(){
+function emptyState(message){
     cardsPlant.innerHTML=`<article class="flex w-full justify-center h-80 items-center col-span-3">
                     <div class=" flex">
                         <svg xmlns="http://www.w3.org/2000/svg" class="size-16 " viewBox="0 0 24 24" fill="none"
@@ -30,7 +30,7 @@ function emptyState(){
                             <circle cx="17.25" cy="17.25" r="2.5" />
                             <path d="m19.1 19.1 2.15 2.15" />
                         </svg>
-                        <p>no resulat find</p>
+                        <p>${message}</p>
                     </div>
                 </article>`
 }
@@ -42,4 +42,17 @@ function alertStockCritique(article){
         span.className="border px-2 bg-[#EF7775] rounded font-bold absolute self-end animate-bounce"
         article.classList.replace("border-[#E5EBE7]","border-[#EF7775]")
         article.append(span)  
+}
+
+//
+
+function videState(message){
+    cardsPlant.innerHTML=`<div role="alert" class="col-span-3 flex flex-col">
+  <div class="bg-red-500 text-white font-bold rounded-t px-4 py-2 flex flex-col">
+    <p class=" self-center">Danger<p>
+  </div>
+  <div class="border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700 flex flex-col">
+    <p class="self-center">${message}</p>
+  </div>
+</div>`
 }
