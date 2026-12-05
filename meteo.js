@@ -21,7 +21,6 @@ async function fetchApiCityInfo(search) {
     let data = await Response.json()
 //  console.log("data",data.results)
 if(!Response.ok) throw new Error(`Error message:${Response.status}`)
-    console.log("after if")
     
 
     if(search.length>2 && data.results){
@@ -114,24 +113,25 @@ function whatherCards(wheather){
 }
 
 
-function conseil(wheather){
 
-    if (wheather.rain>0){
-          return "Il pleut; prenez une parapluie."
-        }
+function conseil(weather) {
+    const { precipitation, temperature_2m } = weather;
 
-        else if(wheather.temperature_2m>25){
-          return "Il fait chaud ; buvez de l'eau et restez à l'ombre."
-        }
-        else if (wheather.temperature_2m<10){
-          return "Il fait froid ; couvrez-vous bien."
-        }
+    if (precipitation > 0) {
+        return "Risque de pluie : réduire l'arrosage extérieur.";
+    }
 
-        else  {
-          return "Pas de pluie aujourd'hui, le ciel est dégagé."
+    if (temperature_2m >= 30) {
+        return "Forte chaleur : surveiller l'hydratation des plantes et arroser tôt le matin ou le soir.";
+    }
 
-        }
+    if (temperature_2m <= 5) {
+        return "Température basse : protéger les plantes sensibles au froid.";
+    }
+
+    return "Conditions météo favorables : maintenir un entretien régulier des plantes.";
 }
+
 
 
 function wheatherIcon(rain){

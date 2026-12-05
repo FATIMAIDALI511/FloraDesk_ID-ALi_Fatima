@@ -34,8 +34,11 @@ function isNotEmpty(obj){
 }
 
 function prixValidation(price){
-    let regex=/^[+]?[1-9]*.[0-9]+$/
-    if(!regex.test(price) && price==0) {
+    let regex = /^\+?[0-9]+(\.[0-9]+)?$/;
+    // let regex=/^[+]?[1-9]*.[0-9]+$/
+    // console.log(typeof price)
+    if(!regex.test(price)) {
+        
         let error = new Error("the prix should be a positif value!!");
         error.inputName="price";
         throw error
@@ -43,7 +46,7 @@ function prixValidation(price){
 }
 
 function quantityValidation(quantity){
-    let regex=/^[1-9]+$/
+    let regex=/^[0-9]+$/
     if(!regex.test(quantity)){
         let error =new Error("the quantity should be an integer number!");
         error.inputName="quantity";

@@ -31,9 +31,7 @@ let cancelBtn=document.getElementById("cancel")
 cancelBtn.addEventListener("click",()=>{
     formContainer.classList.add("hidden")
 })
-// closeForm.addEventListener("click",()=>{
-//     formContainer.classList.add("hidden")
-// })
+
 
 ajouterPlantBtn.addEventListener("click",()=>{
 
