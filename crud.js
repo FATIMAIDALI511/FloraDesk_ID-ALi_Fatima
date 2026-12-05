@@ -12,7 +12,7 @@ function afficherData(plants){
     plants.forEach(plant => {
         
         cardsPlant.innerHTML+=`
-        <article class="card border-2 rounded-lg border-[#E5EBE7] h-[22rem] p-3 flex flex-col justify-between gap-2 bg-[#ffffff]" id="${plant.id}">
+        <article class="card max-sm:w-full border-2 rounded-lg border-[#E5EBE7] h-[22rem] p-3 flex flex-col justify-between gap-2 bg-[#ffffff]" id="${plant.id}">
                     <div class="h-1/2">
                         <img src="${plant.image}" alt="" class="rounded h-full w-full">
 

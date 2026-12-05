@@ -191,11 +191,11 @@
             </div>
         </div>
     </div>
-    <main class="w-4/5  p-4 bg-[#F0F8F8] flex flex-col gap-2 hidden" id="main">
+    <main class="w-4/5  p-4 bg-[#F0F8F8] flex flex-col gap-2 hidden max-sm:w-full" id="main">
 
         <section class="main-header ">
             <div>
-                <div class=" flex px-2 ">
+                <div class=" flex px-2 max-sm:flex max-sm:flex-col">
                     <div class="grow">
                         <H1 class="text-3xl font-bold text-[#183830]"> Bonjour !</H1>
 
@@ -203,17 +203,17 @@
 
                     </div>
                     <button id="ajouter-plant" name=""
-                        class=" p-2 rounded-xl h-min self-center bg-[#38834F]    border  shadow-xs  leading-5 rounded-base px-4 py-2.5 focus:outline-none"
+                        class=" p-2 rounded-xl h-min self-center bg-[#38834F] max-sm:order-first max-sm:w-full   border  shadow-xs  leading-5 rounded-base px-4 py-2.5 focus:outline-none"
                         type="button">
                         Ajouter une plante
                     </button>
                 </div>
             </div>
-            <div class="flex flex-col md:flex-row">
-                <div class="w-3/5">
+            <div class="flex flex-col lg:flex-row">
+                <div class="w-3/5 max-sm:w-full md:w-full ">
 
 
-                    <div class="static-cards grid grid-cols-1 md:grid-cols-2 gap-2 p-2" id="static">
+                    <div class="static-cards grid max-sm:grid-cols-1 w-full grid-cols-2 gap-2 p-2" id="static">
                         <articl class="flex gap-2 items-center border bg-[#D8E8D0] p-4 border-[#E5EBE7] rounded"
                             id="reference-card">
                             <svg xmlns="http://www.w3.org/2000/svg"
@@ -275,7 +275,7 @@
                     </div>
                 </div>
 
-                <div class="meteo md:w-2/5 w-full border rounded flex  flex-col bg-[#183830]">
+                <div class="meteo w-full border rounded flex  flex-col bg-[#183830]">
                     <div class="w-full p-2 ">
                         <input type="text" placeholder="search" id="city-search"
                             class="border border-[#E5EBE7] px-2 rounded w-full bg-[#F0F8F8]">
@@ -306,7 +306,7 @@
 
         </section>
         <section class="border p-3 rounded-xl bg-[#E0F0E0]" id="main-section">
-            <div class=" mt-3  flex gap-2">
+            <div class=" mt-3  flex gap-2 max-sm:flex-col">
                 <input type="text" placeholder="search" id="search-plants"
                     class="border-2 border-[#676867] px-2 rounded w-full bg-[#F0F8F8]">
                 <div>
@@ -338,7 +338,7 @@
 
             </div>
 
-            <div class="cards-plant grid grid-cols-1 md:grid-cols-3  mt-6 rounded gap-4" id="cards-plant">
+            <div class="cards-plant grid lg:grid-cols-3 max-sm:grid-cols-1 grid-cols-2  mt-6 rounded gap-4" id="cards-plant">
             </div>
 
 

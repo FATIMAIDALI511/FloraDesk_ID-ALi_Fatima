@@ -5,7 +5,7 @@ let cityinfo=JSON.parse(localStorage.getItem("weatheLastCity"));
 let meteoCard=document.getElementById("meteo-card")
 let baseURLFirst="https://geocoding-api.open-meteo.com/v1/search?";
 let baseURLsecond="https://api.open-meteo.com/v1/forecast?"
-citySearch.addEventListener("input",()=>{
+citySearch.addEventListener("keyup",()=>{
          fetchApiCityInfo(citySearch.value)
 })
 
@@ -44,7 +44,7 @@ async function fetchApiCityInfo(search) {
     localStorage.setItem("weatheLastCity",JSON.stringify(cityinfo))
   
     }catch(error){
-        console.log(error)
+        console.log(error.message)
         
     }
   
@@ -75,7 +75,7 @@ function whatherCards(wheather){
         <div class="grid grid-cols-3 gap-2 px-4">
             <div class="text-white flex flex-col items-center">
                ${wheatherIcon(wheather.rain)}
-                <p>${wheather.rain}mm</p>
+                <p>${wheather.precipitation}mm</p>
 
             </div>
             <div>
@@ -88,7 +88,7 @@ function whatherCards(wheather){
                     <path
                         d="M3.25 10H13.5a2.75 2.75 0 1 0-2.38-4.12M3.25 14h14.5a2.75 2.75 0 1 1-2.38 4.12M3.25 18h6.5" />
                 </svg>
-                <p>${wheather.windSpeed}</p>
+                <p>${wheather.windSpeed} km/h</p>
 
             </div>
 
