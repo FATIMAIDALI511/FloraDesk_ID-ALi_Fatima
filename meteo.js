@@ -20,6 +20,8 @@ async function fetchApiCityInfo(search) {
          let Response =await fetch(`${baseURLFirst}name=${search}&countryCode=MA`)
     let data = await Response.json()
 //  console.log("data",data.results)
+if(!Response.ok) throw new Error(`Error message:${Response.status}`)
+    console.log("after if")
     
 
     if(search.length>2 && data.results){
@@ -44,17 +46,18 @@ async function fetchApiCityInfo(search) {
     localStorage.setItem("weatheLastCity",JSON.stringify(cityinfo))
   
     }catch(error){
-        console.log(error.message)
-        
+
+          ApiMessageError(error);   
     }
   
     
 }
 
 async function fetchApiMetio(cityname,cityLatitude, cityLongitude){
-
-    let response =await fetch(`${baseURLsecond}latitude=${cityLatitude}&longitude=${cityLongitude}&hourly=temperature_2m&current=temperature_2m,rain,wind_speed_10m,precipitation,weather_code`)
+    try{
+         let response =await fetch(`${baseURLsecond}latitude=${cityLatitude}&longitude=${cityLongitude}&hourly=temperature_2m&current=temperature_2m,rain,wind_speed_10m,precipitation,weather_code`)
     let data =await response.json()
+    if(!response.ok) throw new Error(`Error message:${response.status}`)
 
     let whatherInfor=data.current
     let windSpeed=whatherInfor.wind_speed_10m;
@@ -64,6 +67,11 @@ async function fetchApiMetio(cityname,cityLatitude, cityLongitude){
     let weatherCode =whatherInfor.weather_code
     let wheather={windSpeed, temperature, rain,precipitation,weatherCode, cityname}
     whatherCards(wheather)
+
+    }catch(error){
+       ApiMessageError(error)
+    }
+   
 
 }
 
@@ -145,7 +153,7 @@ function wheatherIcon(rain){
 
 }
 function NoCityFound(){
-    meteoCard.innerHTML=`<article class="flex h-full justify-center">
+ meteoCard.innerHTML=`<article class="flex h-full justify-center">
                     <div class=" flex self-center">
                         <svg xmlns="http://www.w3.org/2000/svg" class="size-16 " viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
@@ -159,4 +167,17 @@ function NoCityFound(){
                         <p>No City Found</p>
                     </div>
                 </article>`
+}
+
+
+function ApiMessageError(error){
+    meteoCard.innerHTML=`<div role="alert" class="col-span-3 flex flex-col">
+  <div class="bg-red-500 text-white font-bold rounded-t px-4 py-2 flex flex-col">
+    <p class=" self-center">Danger<p>
+  </div>
+  <div class="border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700 flex flex-col">
+    <p class="self-center">${error.message}</p>
+  </div>
+</div>`
+       
 }
