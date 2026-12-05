@@ -3,7 +3,12 @@
 **FloraDesk** est une application web de **gestion de pépinière** couplée à un **widget météo agricole**. Elle permet de suivre le stock de plantes, de calculer la valeur de l'inventaire et d'obtenir des conseils d'entretien selon la météo de sa ville (Maroc).
 
 Projet réalisé en HTML / CSS (Tailwind) / JavaScript vanilla, sans framework ni backend.
+---
+Démo en ligne
 
+👉 https://floradesk-id-ali-fatima.vercel.app
+
+Application déployée sur Vercel.
 ---
 
 ## ✨ Fonctionnalités
